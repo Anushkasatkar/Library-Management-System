@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-brown: #8B735F;
+  --secondary-tan: #C1A28A;
+  --bg-peach: #f2e3de;
+  --white-bg: rgba(255, 255, 255, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --border-glass: rgba(255, 255, 255, 0.4);
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --transition-fast: 0.2s ease-in-out;
+  --border-radius-xl: 12px;
+  --border-radius-2xl: 16px;
+  --border-radius-3xl: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: transparent;
+  min-height: 100vh;
+}
+
+/* ── Mesh Background ───────────────────────────────────────── */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #ede4de;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 1;
+}
+
+/* Blob 1 — Large soft rose-pink, top-left bloom */
+.mesh-blob:nth-child(1) {
+  width: 85vw;
+  height: 85vw;
+  top: -15%;
+  left: -15%;
+  background: radial-gradient(circle, rgba(236, 155, 165, 0.9) 0%, transparent 62%);
+}
+
+/* Blob 2 — Blue-purple, bottom-left */
+.mesh-blob:nth-child(2) {
+  width: 70vw;
+  height: 70vw;
+  bottom: -25%;
+  left: -5%;
+  background: radial-gradient(circle, rgba(148, 150, 200, 0.88) 0%, transparent 60%);
+}
+
+/* Blob 3 — Warm golden-amber, top-right */
+.mesh-blob:nth-child(3) {
+  width: 60vw;
+  height: 75vw;
+  top: -10%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(210, 170, 100, 0.85) 0%, transparent 62%);
+}
+
+/* Blob 4 — Vivid pink accent, center-right */
+.mesh-blob:nth-child(4) {
+  width: 55vw;
+  height: 55vw;
+  top: 15%;
+  right: 15%;
+  background: radial-gradient(circle, rgba(210, 105, 135, 0.78) 0%, transparent 58%);
+}
+
+/* Blob 5 — Soft warm cream, bottom-right, smooths edges */
+.mesh-blob:nth-child(5) {
+  width: 65vw;
+  height: 65vw;
+  bottom: -15%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(245, 235, 220, 0.95) 0%, transparent 60%);
+}
+
+@keyframes drift1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(4vw, 6vw) scale(1.08);
+  }
+}
+
+@keyframes drift2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-5vw, 4vw) scale(1.1);
+  }
+}
+
+@keyframes drift3 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(6vw, -4vw) scale(1.06);
+  }
+}
+
+@keyframes drift4 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(5vw, -6vw) scale(1.09);
+  }
+}
+
+@keyframes drift5 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-4vw, -5vw) scale(1.07);
+  }
+}
+
+/* ── Masonry Grid ─────────────────────────────────────────── */
+.masonry-grid {
+  columns: 4 280px;
+  column-gap: 1.25rem;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .masonry-grid {
+    columns: 2 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d0e8;
+  border-radius: 10px;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out both;
+}
